@@ -1,0 +1,36 @@
+{
+  "name": "list_salesorderitem_for_sap_self",
+  "title": "list_SalesOrderItem_for_sap_self",
+  "mcpServerOrdId": "sap.s4:apiResource:CE_SALESORDER_0001_MCP:v1",
+  "description": "Retrieve a list of SalesOrderItem entities. Supports $filter, $select, $top, $expand.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "filter": { "type": "string", "description": "OData $filter expression, e.g. SalesOrder eq '0000001234'" },
+      "select": { "type": "string" },
+      "top": { "type": "integer", "minimum": 0 },
+      "expand": { "type": "string" }
+    }
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "value": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "SalesOrder": { "type": "string" },
+            "SalesOrderItem": { "type": "string" },
+            "Product": { "type": "string" },
+            "RequestedQuantity": { "type": "number" },
+            "NetAmount": { "type": "number" },
+            "TransactionCurrency": { "type": "string" },
+            "ProfitCenter": { "type": "string" },
+            "Plant": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

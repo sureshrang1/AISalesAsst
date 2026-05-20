@@ -1,0 +1,38 @@
+{
+  "name": "list_salesorderitempricingelement_for_sap_self",
+  "title": "list_SalesOrderItemPricingElement_for_sap_self",
+  "mcpServerOrdId": "sap.s4:apiResource:CE_SALESORDER_0001_MCP:v1",
+  "description": "Retrieve pricing elements (condition types, rates, amounts) for a sales order item.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "filter": { "type": "string", "description": "OData $filter, e.g. SalesOrder eq '1234' and SalesOrderItem eq '000010'" },
+      "select": { "type": "string" },
+      "top": { "type": "integer", "minimum": 0 }
+    }
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "value": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "SalesOrder": { "type": "string" },
+            "SalesOrderItem": { "type": "string" },
+            "ConditionType": { "type": "string" },
+            "PriceElementDescription": { "type": "string" },
+            "ConditionRateAmount": { "type": "number" },
+            "ConditionRateRatio": { "type": "number" },
+            "ConditionAmount": { "type": "number" },
+            "ConditionBaseAmount": { "type": "number" },
+            "TransactionCurrency": { "type": "string" },
+            "ConditionClass": { "type": "string" },
+            "ConditionIsManuallyChanged": { "type": "boolean" }
+          }
+        }
+      }
+    }
+  }
+}

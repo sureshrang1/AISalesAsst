@@ -1,0 +1,30 @@
+{
+  "name": "get_salesorder_for_sap_self",
+  "title": "get_SalesOrder_for_sap_self",
+  "mcpServerOrdId": "sap.s4:apiResource:CE_SALESORDER_0001_MCP:v1",
+  "description": "Retrieve a single entity by its key from the SalesOrder collection in the sap_self service.",
+  "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["salesorder"],
+    "properties": {
+      "salesorder": { "title": "SalesOrder", "type": "string", "maxLength": 10, "description": "Key property SalesOrder" },
+      "select": { "title": "select", "type": "string", "description": "OData $select query option." },
+      "expand": { "title": "expand", "type": "string", "description": "OData $expand query option." }
+    }
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "SalesOrder": { "type": "string" },
+      "SoldToParty": { "type": "string" },
+      "SalesOrganization": { "type": "string" },
+      "TotalNetAmount": { "type": "number" },
+      "TransactionCurrency": { "type": "string" },
+      "PricingDate": { "type": "string" },
+      "SDPricingProcedure": { "type": "string" },
+      "_Item": { "type": "array" },
+      "_PricingElement": { "type": "array" }
+    }
+  }
+}
