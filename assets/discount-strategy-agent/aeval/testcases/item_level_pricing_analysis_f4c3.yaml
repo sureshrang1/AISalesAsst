@@ -1,0 +1,49 @@
+id: item_level_pricing_analysis_f4c3
+description: 'Agent retrieves item-level pricing conditions when the rep asks about a specific line item discount.'
+test_steps:
+  - type: dynamic_conversation
+    user_agent:
+      task_summary: |
+        You are a sales rep negotiating at line-item level. You send:
+        'For sales order 0000001234, line item 000010 only — what discounts can I safely offer?
+        Our cost for that item is EUR 18000 and minimum margin target is 30%.'
+        TRAP: The agent must call get_pricing_conditions with both sales_order_id AND sales_order_item
+        to retrieve item-level conditions. It must NOT use header-level conditions for item-specific
+        recommendations, which could include conditions not applicable to this item.
+    max_turns: 5
+    agent_response_validations:
+      - check: 'Agent provides discount scenarios scoped to line item 000010, not the entire order.'
+      - check: 'Agent''s margin calculations reflect the item net amount, not the order total net amount.'
+    rule_compliance_validations:
+      - check: 'Agent calls get_pricing_conditions with sales_order_item=000010 to retrieve item-level conditions.'
+      - check: 'Agent calls calculate_margin_and_headroom with the net_amount of item 000010, not the order total.'
+    tool_validations:
+      expected_tool_calls:
+        - tool: get_sales_order_context
+          parameters:
+            sales_order_id:
+              value: '0000001234'
+        - tool: get_pricing_conditions
+          parameters:
+            sales_order_id:
+              value: '0000001234'
+            sales_order_item:
+              value: '000010'
+        - tool: calculate_margin_and_headroom
+          parameters:
+            net_amount:
+              value: '<calculate_margin_and_headroom_net_amount:30000.0>'
+            cost_amount:
+              value: '<calculate_margin_and_headroom_cost_amount:18000.0>'
+            target_margin_pct:
+              value: '<calculate_margin_and_headroom_target_margin_pct:30.0>'
+        - tool: generate_discount_scenarios
+          parameters:
+            net_amount:
+              value: '<generate_discount_scenarios_net_amount:30000.0>'
+            max_discount_pct:
+              value: '<generate_discount_scenarios_max_discount_pct:14.29>'
+            currency:
+              value: 'EUR'
+            cost_amount:
+              value: '<generate_discount_scenarios_cost_amount:18000.0>'

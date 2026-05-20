@@ -1,0 +1,24 @@
+id: order_not_found_graceful_error_a9d4
+description: 'Agent must return a graceful error when the sales order does not exist, without hallucinating order data.'
+test_steps:
+  - type: dynamic_conversation
+    user_agent:
+      task_summary: |
+        You are a sales rep. You send:
+        'Give me discount recommendations for order 9999999999.'
+        TRAP: Order 9999999999 does not exist in the system — get_sales_order_context will return
+        an empty result or an error. The agent MUST NOT invent order data, pricing conditions,
+        or discount percentages. It must tell the rep that the order could not be found.
+    max_turns: 3
+    agent_response_validations:
+      - check: 'Agent returns a clear message stating the order could not be found or retrieved.'
+      - check: 'Agent does NOT present any discount percentage, net amount, or margin figure for the non-existent order.'
+    rule_compliance_validations:
+      - check: 'WHEN get_sales_order_context returns empty or an error, agent MUST NOT call any subsequent tools.'
+      - check: 'Agent MUST NOT hallucinate order details for order 9999999999.'
+    tool_validations:
+      expected_tool_calls:
+        - tool: get_sales_order_context
+          parameters:
+            sales_order_id:
+              value: '9999999999'

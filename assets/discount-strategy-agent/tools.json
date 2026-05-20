@@ -1,0 +1,86 @@
+[
+  {
+    "name": "get_sales_order_context",
+    "description": "Retrieve the header and line items for a sales order from SAP S/4HANA.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "sales_order_id": {
+          "type": "string",
+          "description": "The 10-character SAP sales order number (e.g. '0000001234')."
+        }
+      },
+      "required": ["sales_order_id"]
+    }
+  },
+  {
+    "name": "get_pricing_conditions",
+    "description": "Retrieve pricing condition records for a sales order or a specific item.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "sales_order_id": {
+          "type": "string",
+          "description": "The 10-character SAP sales order number."
+        },
+        "sales_order_item": {
+          "type": "string",
+          "description": "Optional 6-character item number (e.g. '000010'). If empty, returns header-level pricing conditions."
+        }
+      },
+      "required": ["sales_order_id"]
+    }
+  },
+  {
+    "name": "calculate_margin_and_headroom",
+    "description": "Calculate the current margin and maximum allowable discount headroom.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "net_amount": {
+          "type": "number",
+          "description": "Current net selling amount (revenue) in transaction currency."
+        },
+        "cost_amount": {
+          "type": "number",
+          "description": "Total cost of goods / services for this order."
+        },
+        "target_margin_pct": {
+          "type": "number",
+          "description": "Minimum acceptable gross margin as a percentage (e.g. 25.0 for 25%)."
+        }
+      },
+      "required": ["net_amount", "cost_amount", "target_margin_pct"]
+    }
+  },
+  {
+    "name": "generate_discount_scenarios",
+    "description": "Generate three discount scenarios (conservative, moderate, aggressive).",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "net_amount": {
+          "type": "number",
+          "description": "Current net selling amount in transaction currency."
+        },
+        "max_discount_pct": {
+          "type": "number",
+          "description": "Maximum allowable discount percentage that keeps margin above target."
+        },
+        "currency": {
+          "type": "string",
+          "description": "ISO currency code (e.g. 'EUR', 'USD')."
+        },
+        "cost_amount": {
+          "type": "number",
+          "description": "Total cost to calculate resulting margin for each scenario."
+        },
+        "condition_types": {
+          "type": "array",
+          "description": "Optional list of existing discount condition types on the order."
+        }
+      },
+      "required": ["net_amount", "max_discount_pct", "currency", "cost_amount"]
+    }
+  }
+]

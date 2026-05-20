@@ -1,0 +1,198 @@
+{
+  "summary": {
+    "total": 31,
+    "passed": 31,
+    "failed": 0,
+    "score": 100.0
+  },
+  "sections": [
+    {
+      "name": "Structure Tests",
+      "marker": "structure",
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "score": 100.0,
+      "tests": [
+        {
+          "name": "test_agent_directory_exists",
+          "outcome": "passed",
+          "duration": 0.0003
+        },
+        {
+          "name": "test_app_directory_exists",
+          "outcome": "passed",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_requirements_txt_exists",
+          "outcome": "passed",
+          "duration": 0.0002
+        }
+      ]
+    },
+    {
+      "name": "Server Tests",
+      "marker": "server",
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "score": 0.0,
+      "tests": []
+    },
+    {
+      "name": "Agent Tests",
+      "marker": "agent_tests",
+      "total": 28,
+      "passed": 28,
+      "failed": 0,
+      "skipped": 0,
+      "score": 100.0,
+      "tests": [
+        {
+          "name": "test_agent_invoke_returns_non_empty_response",
+          "outcome": "passed",
+          "duration": 5.4594
+        },
+        {
+          "name": "test_agent_stream_yields_processing_then_complete",
+          "outcome": "passed",
+          "duration": 0.0162
+        },
+        {
+          "name": "test_agent_returns_error_status_on_exception",
+          "outcome": "passed",
+          "duration": 0.0201
+        },
+        {
+          "name": "test_generates_three_scenarios",
+          "outcome": "passed",
+          "duration": 0.0013
+        },
+        {
+          "name": "test_scenario_names",
+          "outcome": "passed",
+          "duration": 0.0009
+        },
+        {
+          "name": "test_conservative_is_25_percent_of_headroom",
+          "outcome": "passed",
+          "duration": 0.0012
+        },
+        {
+          "name": "test_aggressive_uses_full_headroom",
+          "outcome": "passed",
+          "duration": 0.0009
+        },
+        {
+          "name": "test_resulting_net_is_reduced",
+          "outcome": "passed",
+          "duration": 0.0008
+        },
+        {
+          "name": "test_scenario_structure",
+          "outcome": "passed",
+          "duration": 0.0008
+        },
+        {
+          "name": "test_zero_headroom_produces_zero_discounts",
+          "outcome": "passed",
+          "duration": 0.0008
+        },
+        {
+          "name": "test_raises_on_zero_net_amount",
+          "outcome": "passed",
+          "duration": 0.0013
+        },
+        {
+          "name": "test_currency_preserved_in_amounts",
+          "outcome": "passed",
+          "duration": 0.0008
+        },
+        {
+          "name": "test_margin_above_target",
+          "outcome": "passed",
+          "duration": 0.0009
+        },
+        {
+          "name": "test_margin_below_target",
+          "outcome": "passed",
+          "duration": 0.0007
+        },
+        {
+          "name": "test_margin_at_target",
+          "outcome": "passed",
+          "duration": 0.0008
+        },
+        {
+          "name": "test_margin_zero_cost",
+          "outcome": "passed",
+          "duration": 0.0007
+        },
+        {
+          "name": "test_margin_raises_on_zero_net",
+          "outcome": "passed",
+          "duration": 0.0007
+        },
+        {
+          "name": "test_margin_raises_on_negative_cost",
+          "outcome": "passed",
+          "duration": 0.0009
+        },
+        {
+          "name": "test_margin_max_discount_calculation",
+          "outcome": "passed",
+          "duration": 0.0007
+        },
+        {
+          "name": "test_get_pricing_conditions_item_level",
+          "outcome": "passed",
+          "duration": 0.0054
+        },
+        {
+          "name": "test_get_pricing_conditions_header_level",
+          "outcome": "passed",
+          "duration": 0.0052
+        },
+        {
+          "name": "test_get_pricing_conditions_structure",
+          "outcome": "passed",
+          "duration": 0.0046
+        },
+        {
+          "name": "test_get_pricing_conditions_filters_inactive",
+          "outcome": "passed",
+          "duration": 0.0046
+        },
+        {
+          "name": "test_get_pricing_conditions_raises_when_tools_missing",
+          "outcome": "passed",
+          "duration": 0.0042
+        },
+        {
+          "name": "test_get_sales_order_context_returns_expected_keys",
+          "outcome": "passed",
+          "duration": 0.0053
+        },
+        {
+          "name": "test_get_sales_order_context_values",
+          "outcome": "passed",
+          "duration": 0.0049
+        },
+        {
+          "name": "test_get_sales_order_context_item_structure",
+          "outcome": "passed",
+          "duration": 0.0052
+        },
+        {
+          "name": "test_get_sales_order_context_raises_when_tools_missing",
+          "outcome": "passed",
+          "duration": 0.0038
+        }
+      ],
+      "coverage": 76.17
+    }
+  ]
+}

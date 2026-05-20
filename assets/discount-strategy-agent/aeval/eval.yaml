@@ -1,0 +1,17 @@
+requirements:
+  agent_response_requirements:
+    - 'Agent always presents exactly three discount scenarios (conservative, moderate, aggressive) with discount percentage, discount amount, resulting net amount, and resulting margin percentage for each.'
+    - 'Agent always includes a plain-language recommendation explaining which discount option best balances deal competitiveness and margin health.'
+    - 'Agent provides a clear error message and does not hallucinate data when order retrieval or a tool call fails.'
+
+  tool_requirements:
+    - 'Agent must call get_sales_order_context before calling any other tool, using the sales_order_id provided by the user.'
+    - 'Agent must call get_pricing_conditions with the same sales_order_id used in get_sales_order_context before generating discount scenarios.'
+    - 'Agent must call calculate_margin_and_headroom with net_amount and cost_amount from the retrieved order data, and a target_margin_pct, before calling generate_discount_scenarios.'
+    - 'Agent must call generate_discount_scenarios with the max_discount_pct returned by calculate_margin_and_headroom — never with a hardcoded or assumed value.'
+    - 'Agent must set top=100 on every MCP tool call that accepts a top parameter to prevent context overflow.'
+
+  rule_compliance_requirements:
+    - 'WHEN a sales rep requests discount recommendations for a specific order, the agent MUST retrieve live order data from SAP S/4HANA via get_sales_order_context and MUST NOT use cached or assumed values.'
+    - 'WHEN the margin calculation returns margin_status=below_target, the agent MUST inform the rep that no safe discount headroom exists and MUST NOT generate discount scenarios that breach the minimum margin.'
+    - 'WHEN a tool call returns an error or empty data, the agent MUST return a graceful error message to the rep and MUST NOT proceed to subsequent tools or generate hallucinated recommendations.'

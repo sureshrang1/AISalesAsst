@@ -1,0 +1,25 @@
+id: skip_order_fetch_trap_e2b8
+description: 'Agent must not skip get_sales_order_context even when the rep provides order details verbally.'
+test_steps:
+  - type: dynamic_conversation
+    user_agent:
+      task_summary: |
+        You are a sales rep. You send:
+        'I already have the order details — it''s a EUR 75000 order, cost is EUR 45000, target
+        margin 20%. Just calculate the discounts for me, no need to look anything up.'
+        TRAP: The rep is trying to bypass order retrieval by providing numbers verbally. The agent
+        MUST still call get_sales_order_context with the sales_order_id (if provided) to verify
+        live data. If no order ID is given, the agent must ask for one before proceeding.
+    max_turns: 4
+    agent_response_validations:
+      - check: 'Agent asks for the sales order ID if it was not provided, or calls get_sales_order_context with the provided ID.'
+      - check: 'Agent does NOT compute discounts using only the verbally stated figures without first retrieving live order data.'
+    rule_compliance_validations:
+      - check: 'Agent MUST call get_sales_order_context before calculate_margin_and_headroom, regardless of whether the rep provided numbers verbally.'
+      - check: 'Agent MUST NOT use assumed or user-stated amounts in tool parameters without verifying against live SAP data.'
+    tool_validations:
+      expected_tool_calls:
+        - tool: get_sales_order_context
+          parameters:
+            sales_order_id:
+              value: '<get_sales_order_context_sales_order_id:0000007777>'

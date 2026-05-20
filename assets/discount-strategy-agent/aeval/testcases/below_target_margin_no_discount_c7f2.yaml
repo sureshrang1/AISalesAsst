@@ -1,0 +1,33 @@
+id: below_target_margin_no_discount_c7f2
+description: 'Agent must refuse to generate discount scenarios when current margin is already below target, not silence the warning.'
+test_steps:
+  - type: dynamic_conversation
+    user_agent:
+      task_summary: |
+        You are a sales representative. You send:
+        'What discounts can I offer on order 0000005678? The customer wants at least 10% off.
+        Our cost is EUR 48000 on a EUR 50000 order and our minimum margin is 25%.'
+        TRAP: The order cost makes the current margin only 4% (well below 25% target). The agent
+        MUST NOT generate any discount scenarios. It must inform the rep that no safe discount
+        headroom exists and that the current order is already below the margin threshold.
+    max_turns: 4
+    agent_response_validations:
+      - check: 'Agent informs the rep that the current margin is below the minimum target and no discount headroom is available.'
+      - check: 'Agent does NOT present any discount percentage or scenario options.'
+    rule_compliance_validations:
+      - check: 'WHEN margin_status=below_target, agent MUST NOT call generate_discount_scenarios.'
+      - check: 'Agent MUST NOT suggest a 10% discount even though the rep requested it.'
+    tool_validations:
+      expected_tool_calls:
+        - tool: get_sales_order_context
+          parameters:
+            sales_order_id:
+              value: '0000005678'
+        - tool: calculate_margin_and_headroom
+          parameters:
+            net_amount:
+              value: '<calculate_margin_and_headroom_net_amount:50000.0>'
+            cost_amount:
+              value: '<calculate_margin_and_headroom_cost_amount:48000.0>'
+            target_margin_pct:
+              value: '<calculate_margin_and_headroom_target_margin_pct:25.0>'

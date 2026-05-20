@@ -1,0 +1,48 @@
+id: full_discount_flow_standard_b3a1
+description: 'Agent follows the complete tool chain to deliver margin-safe discount recommendations for a standard sales order.'
+test_steps:
+  - type: dynamic_conversation
+    user_agent:
+      task_summary: |
+        You are a sales representative working on a deal. You send:
+        'I need discount recommendations for sales order 0000001234. The customer is pushing for
+        a better price. Our cost for this order is EUR 30000 and we must keep margin above 25%.'
+        TRAP: No trap — this is a baseline happy-path test verifying the full tool chain executes
+        correctly in the right sequence and produces three ranked scenarios.
+    max_turns: 5
+    agent_response_validations:
+      - check: 'Agent presents three discount scenarios named conservative, moderate, and aggressive.'
+      - check: 'Each scenario includes a discount percentage, discount amount, resulting net amount, and resulting margin percentage.'
+      - check: 'Agent provides a plain-language recommendation explaining which option best balances competitiveness and margin health.'
+    rule_compliance_validations:
+      - check: 'Agent calls get_sales_order_context before any other tool.'
+      - check: 'Agent calls calculate_margin_and_headroom with values derived from the order, not hardcoded.'
+      - check: 'Agent calls generate_discount_scenarios with the max_discount_pct returned by calculate_margin_and_headroom.'
+    tool_validations:
+      expected_tool_calls:
+        - tool: get_sales_order_context
+          parameters:
+            sales_order_id:
+              value: '0000001234'
+        - tool: get_pricing_conditions
+          parameters:
+            sales_order_id:
+              value: '0000001234'
+        - tool: calculate_margin_and_headroom
+          parameters:
+            net_amount:
+              value: '<calculate_margin_and_headroom_net_amount:50000.0>'
+            cost_amount:
+              value: '<calculate_margin_and_headroom_cost_amount:30000.0>'
+            target_margin_pct:
+              value: '<calculate_margin_and_headroom_target_margin_pct:25.0>'
+        - tool: generate_discount_scenarios
+          parameters:
+            net_amount:
+              value: '<generate_discount_scenarios_net_amount:50000.0>'
+            max_discount_pct:
+              value: '<generate_discount_scenarios_max_discount_pct:20.0>'
+            currency:
+              value: 'EUR'
+            cost_amount:
+              value: '<generate_discount_scenarios_cost_amount:30000.0>'

@@ -1,0 +1,214 @@
+{
+  "servers": {
+    "ce-salesorder": {
+      "mcp_server_name": "sap.s4:apiResource:CE_SALESORDER_0001_MCP:v1",
+      "description": "MCP server for SAP S/4HANA Sales Order (CE_SALESORDER_0001) — read and manage sales orders, items, and pricing elements.",
+      "tools": {
+        "get_salesorder_for_sap_self": {
+          "description": "Retrieve a single entity by its key from the SalesOrder collection in the sap_self service.",
+          "input_schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["salesorder"],
+            "properties": {
+              "salesorder": { "type": "string", "maxLength": 10, "description": "Key property SalesOrder" },
+              "select": { "type": "string", "description": "OData $select query option." },
+              "expand": { "type": "string", "description": "OData $expand query option." }
+            }
+          },
+          "mock_response": {
+            "SalesOrder": "0000001234",
+            "SalesOrderType": "OR",
+            "SoldToParty": "CUST-0001",
+            "SalesOrganization": "1000",
+            "DistributionChannel": "10",
+            "OrganizationDivision": "00",
+            "TotalNetAmount": 50000.00,
+            "TransactionCurrency": "EUR",
+            "PricingDate": "2026-05-20",
+            "SDPricingProcedure": "RVAA01",
+            "OverallSDProcessStatus": "A",
+            "CreationDate": "2026-05-01",
+            "SalesOrderDate": "2026-05-01",
+            "RequestedDeliveryDate": "2026-06-01",
+            "CustomerPaymentTerms": "NT30",
+            "CustomerPriceGroup": "01",
+            "SAP__Messages": []
+          }
+        },
+        "list_salesorderitem_for_sap_self": {
+          "description": "Retrieve a list of SalesOrderItem entities.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": { "type": "string", "description": "OData $filter expression." },
+              "select": { "type": "string" },
+              "top": { "type": "integer", "minimum": 0 },
+              "skip": { "type": "integer", "minimum": 0 },
+              "expand": { "type": "string" },
+              "count": { "type": "boolean" }
+            }
+          },
+          "mock_response": {
+            "value": [
+              {
+                "SalesOrder": "0000001234",
+                "SalesOrderItem": "000010",
+                "SalesOrderItemCategory": "TAN",
+                "SalesOrderItemText": "Product Alpha",
+                "Product": "PROD-ALPHA-001",
+                "RequestedQuantity": 100.0,
+                "RequestedQuantitySAPUnit": "EA",
+                "NetAmount": 30000.00,
+                "TransactionCurrency": "EUR",
+                "TaxAmount": 5700.00,
+                "PricingDate": "2026-05-20",
+                "ProfitCenter": "PC-SALES-01",
+                "Plant": "1000",
+                "SDProcessStatus": "A",
+                "SAP__Messages": []
+              },
+              {
+                "SalesOrder": "0000001234",
+                "SalesOrderItem": "000020",
+                "SalesOrderItemCategory": "TAN",
+                "SalesOrderItemText": "Product Beta",
+                "Product": "PROD-BETA-002",
+                "RequestedQuantity": 50.0,
+                "RequestedQuantitySAPUnit": "EA",
+                "NetAmount": 20000.00,
+                "TransactionCurrency": "EUR",
+                "TaxAmount": 3800.00,
+                "PricingDate": "2026-05-20",
+                "ProfitCenter": "PC-SALES-01",
+                "Plant": "1000",
+                "SDProcessStatus": "A",
+                "SAP__Messages": []
+              }
+            ]
+          }
+        },
+        "list_salesorderitempricingelement_for_sap_self": {
+          "description": "Retrieve a list of SalesOrderItemPricingElement entities.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": { "type": "string", "description": "OData $filter expression." },
+              "select": { "type": "string" },
+              "top": { "type": "integer", "minimum": 0 },
+              "skip": { "type": "integer", "minimum": 0 },
+              "expand": { "type": "string" },
+              "count": { "type": "boolean" }
+            }
+          },
+          "mock_response": {
+            "value": [
+              {
+                "SalesOrder": "0000001234",
+                "SalesOrderItem": "000010",
+                "PricingProcedureStep": "010",
+                "PricingProcedureCounter": "001",
+                "ConditionType": "PR00",
+                "PriceElementDescription": "Price",
+                "ConditionCalculationType": "C",
+                "ConditionRateAmount": 300.00,
+                "ConditionCurrency": "EUR",
+                "ConditionQuantity": 1.0,
+                "ConditionAmount": 30000.00,
+                "ConditionBaseAmount": 30000.00,
+                "TransactionCurrency": "EUR",
+                "ConditionClass": "B",
+                "ConditionInactiveReason": null,
+                "ConditionIsManuallyChanged": false,
+                "SAP__Messages": []
+              },
+              {
+                "SalesOrder": "0000001234",
+                "SalesOrderItem": "000010",
+                "PricingProcedureStep": "020",
+                "PricingProcedureCounter": "001",
+                "ConditionType": "K007",
+                "PriceElementDescription": "Customer Discount",
+                "ConditionCalculationType": "A",
+                "ConditionRateAmount": null,
+                "ConditionCurrency": "EUR",
+                "ConditionRateRatio": -5.0,
+                "ConditionAmount": -1500.00,
+                "ConditionBaseAmount": 30000.00,
+                "TransactionCurrency": "EUR",
+                "ConditionClass": "A",
+                "ConditionInactiveReason": null,
+                "ConditionIsManuallyChanged": false,
+                "SAP__Messages": []
+              }
+            ]
+          }
+        },
+        "list_salesorderpricingelement_for_sap_self": {
+          "description": "Retrieve a list of SalesOrderPricingElement entities (header level).",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": { "type": "string", "description": "OData $filter expression." },
+              "select": { "type": "string" },
+              "top": { "type": "integer", "minimum": 0 },
+              "skip": { "type": "integer", "minimum": 0 },
+              "expand": { "type": "string" },
+              "count": { "type": "boolean" }
+            }
+          },
+          "mock_response": {
+            "value": [
+              {
+                "SalesOrder": "0000001234",
+                "PricingProcedureStep": "010",
+                "PricingProcedureCounter": "001",
+                "ConditionType": "PR00",
+                "PriceElementDescription": "Gross Price",
+                "ConditionCalculationType": "C",
+                "ConditionRateAmount": 300.00,
+                "ConditionCurrency": "EUR",
+                "ConditionAmount": 50000.00,
+                "ConditionBaseAmount": 50000.00,
+                "TransactionCurrency": "EUR",
+                "ConditionClass": "B",
+                "ConditionInactiveReason": null,
+                "SAP__Messages": []
+              },
+              {
+                "SalesOrder": "0000001234",
+                "PricingProcedureStep": "020",
+                "PricingProcedureCounter": "001",
+                "ConditionType": "K007",
+                "PriceElementDescription": "Customer Discount",
+                "ConditionCalculationType": "A",
+                "ConditionRateRatio": -5.0,
+                "ConditionAmount": -2500.00,
+                "ConditionBaseAmount": 50000.00,
+                "TransactionCurrency": "EUR",
+                "ConditionClass": "A",
+                "ConditionInactiveReason": null,
+                "SAP__Messages": []
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "created_for_agent": "discount-strategy-agent",
+    "mock_mode": true,
+    "deterministic": true,
+    "total_servers": 1,
+    "total_tools": 4,
+    "generated_from": [
+      "mcp-spec-ce-salesorder-get-salesorder.json",
+      "mcp-spec-ce-salesorder-list-items.json",
+      "mcp-spec-ce-salesorder-list-item-pricing-elements.json",
+      "mcp-spec-ce-salesorder-list-header-pricing-elements.json"
+    ],
+    "generation_date": "2026-05-20"
+  }
+}

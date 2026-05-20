@@ -1,0 +1,10 @@
+apiVersion: solution.sap/v1
+kind: Solution
+
+metadata:
+  name: discount-strategy-agent-2ff6f
+  version: 1.0.0
+  description: AI-powered discount strategy suggestion agent that analyzes customer orders and margin targets from SAP S/4HANA SD, providing sales reps with contextualized discount recommendations.
+
+assets:
+  - ref: ./assets/discount-strategy-agent/asset.yaml

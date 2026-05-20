@@ -6,10 +6,10 @@ Check off items as completed.
 
 ## Solution Setup
 
-- [ ] Create asset directory: `mkdir -p assets/discount-strategy-agent/`
-- [ ] Invoke `setup-solution` skill to create `solution.yaml` and `asset.yaml` files for the agent asset
-- [ ] Validate all `asset.yaml` and `solution.yaml` files exist and are well-formed
+- [x] Create asset directory: `mkdir -p assets/discount-strategy-agent/`
+- [x] Invoke `setup-solution` skill to create `solution.yaml` and `asset.yaml` files for the agent asset
+- [x] Validate all `asset.yaml` and `solution.yaml` files exist and are well-formed
 
 ## Asset Implementation
 
-- [ ] Execute specification/discount-strategy-agent/specification.md (all items)
+- [x] Execute specification/discount-strategy-agent/specification.md (all items)
